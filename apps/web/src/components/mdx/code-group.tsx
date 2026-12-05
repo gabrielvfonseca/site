@@ -26,6 +26,8 @@ interface CodeGroupProps {
 /** The subset of code-fence props CodeGroup reads off each child. */
 interface FenceProps {
   readonly title?: string;
+  /** Hide the fence's own chrome so the group owns the surrounding card. */
+  readonly bare?: boolean;
 }
 
 /**
@@ -92,7 +94,7 @@ export function CodeGroup({ children, className }: CodeGroupProps) {
       <div className={cn("overflow-x-auto", className)} ref={containerRef}>
         {panels.map((panel, index) => (
           <div hidden={active !== index} key={panel.props.title ?? index}>
-            {cloneElement(panel, { bare: true } as FenceProps)}
+            {cloneElement(panel, { bare: true })}
           </div>
         ))}
       </div>

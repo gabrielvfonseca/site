@@ -48,7 +48,7 @@ export function Tabbed({ items, className }: TabbedProps) {
     >
       <TabsList className="w-full justify-start">
         {items.map((item, index) => (
-          <TabsTrigger key={item.label} value={`${base}-${index}`}>
+          <TabsTrigger key={index} value={`${base}-${index}`}>
             {item.label}
           </TabsTrigger>
         ))}
@@ -56,7 +56,7 @@ export function Tabbed({ items, className }: TabbedProps) {
       {items.map((item, index) => (
         <TabsContent
           className="text-muted-foreground text-sm leading-relaxed [&>*+*]:mt-3 [&>p]:m-0"
-          key={item.label}
+          key={index}
           value={`${base}-${index}`}
         >
           {item.content}

@@ -43,8 +43,8 @@ export function Gallery({ items, columns = 2, className }: GalleryProps) {
         className
       )}
     >
-      {items.map((item) => (
-        <figure className="flex flex-col gap-2" key={item.src}>
+      {items.map((item, index) => (
+        <figure className="flex flex-col gap-2" key={`${item.src}-${index}`}>
           <div className="border-border overflow-hidden rounded-lg border">
             <ZoomableImage alt={item.alt} src={item.src} />
           </div>

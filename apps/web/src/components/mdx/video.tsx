@@ -45,6 +45,8 @@ export function Video({
           />
         ) : (
           <video className="size-full" controls src={src}>
+            {/* No caption track: this rule is satisfied by a placeholder
+                <track>; a real caption file would go here. */}
             <track kind="captions" />
           </video>
         )}

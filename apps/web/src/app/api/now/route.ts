@@ -67,10 +67,14 @@ async function loadSpotify(): Promise<SpotifyPayload | null> {
 async function loadStrava(): Promise<StravaPayload | null> {
   try {
     const { stravaClient } = await import("@gabfon/strava");
-    const [activities, stats] = await Promise.all([
+    // Fetch the athlete and the year's activities in parallel, then the stats
+    // by explicit id — `getAthleteStats()` would re-fetch the athlete
+    // internally, adding two extra serial round-trips.
+    const [athlete, activities] = await Promise.all([
+      stravaClient.getAthlete(),
       stravaClient.getCurrentYearActivities(),
-      stravaClient.getAthleteStats(),
     ]);
+    const stats = await stravaClient.getAthleteStats(athlete.id);
 
     const recentRuns: StravaRun[] = activities
       .filter((activity) => activity.type === "Run")

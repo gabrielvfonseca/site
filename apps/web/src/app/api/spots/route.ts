@@ -18,9 +18,6 @@ import { checkRateLimit, rateLimitHeaders } from "@/lib/rate-limit";
  * `@/data/spots` is returned, so the map always renders something.
  */
 
-/** Shape returned to the client — matches `@/data/spots`'s `Spot`. */
-type SpotResponse = Spot;
-
 const PLACES_API = "https://places.googleapis.com/v1/places";
 
 /** Google place "types" that imply a coffee stop rather than a work spot. */
@@ -48,20 +45,15 @@ function classify(types: string[] | undefined): SpotCategory {
 /**
  * Resolve a single Google place id to a `Spot` via the Places API (New).
  * @param placeId - The Google Maps place id.
- * @param key - The server-side API key.
  * @returns The resolved spot, or `null` on failure.
  */
-async function resolvePlace(
-  placeId: string,
-  key: string
-): Promise<Spot | null> {
+async function resolvePlace(placeId: string): Promise<Spot | null> {
   try {
     const res = await fetch(
       `${PLACES_API}/${encodeURIComponent(placeId)}?fields=displayName,formattedAddress,location,types`,
       {
         headers: {
-          "Content-Type": "application/json",
-          "X-Goog-Api-Key": key,
+          "X-Goog-Api-Key": env.GOOGLE_MAPS_API_KEY ?? "",
           "X-Goog-FieldMask":
             "displayName,formattedAddress,location.latitude,location.longitude,types",
         },
@@ -102,13 +94,9 @@ async function resolvePlace(
 /**
  * Build the live spot list from Google Maps.
  * @param listId - Comma-separated place ids (or a list id).
- * @param key - The server-side API key.
  * @returns The resolved spots, or `null` if nothing resolved.
  */
-async function loadFromGoogle(
-  listId: string,
-  key: string
-): Promise<Spot[] | null> {
+async function loadFromGoogle(listId: string): Promise<Spot[] | null> {
   const placeIds = listId
     .split(",")
     .map((id) => id.trim())
@@ -116,9 +104,7 @@ async function loadFromGoogle(
   if (placeIds.length === 0) {
     return null;
   }
-  const results = await Promise.all(
-    placeIds.map((id) => resolvePlace(id, key))
-  );
+  const results = await Promise.all(placeIds.map((id) => resolvePlace(id)));
   const spots = results.filter((spot): spot is Spot => spot !== null);
   return spots.length > 0 ? spots : null;
 }
@@ -142,14 +128,11 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     );
   }
 
-  let spots: SpotResponse[] = [...SPOTS];
+  let spots: readonly Spot[] = SPOTS;
   let source: "google" | "static" = "static";
 
   if (env.GOOGLE_MAPS_API_KEY && env.GOOGLE_MAPS_LIST_ID) {
-    const live = await loadFromGoogle(
-      env.GOOGLE_MAPS_LIST_ID,
-      env.GOOGLE_MAPS_API_KEY
-    );
+    const live = await loadFromGoogle(env.GOOGLE_MAPS_LIST_ID);
     if (live) {
       spots = live;
       source = "google";

@@ -38,21 +38,29 @@ const TILE_URL: Record<"light" | "dark", string> = {
 };
 
 /**
- * Builds a self-contained `divIcon` chip so markers render reliably under the
- * bundler (Leaflet's default image markers break when bundled) and pick up the
- * themed `.lisbon-pin` styling from main.css.
- * @param category - The spot category, selecting the glyph.
- * @returns A Leaflet `divIcon` for the given category.
+ * Self-contained `divIcon` chips, one per category, built once at module load.
+ * They render reliably under the bundler (Leaflet's default image markers
+ * break when bundled) and pick up the themed `.lisbon-pin` styling from
+ * main.css. Hoisting them to module scope keeps their identity stable across
+ * renders, so markers don't remount when the map re-renders (e.g. on a theme
+ * change).
  */
-function createPin(category: SpotCategory): L.DivIcon {
-  return L.divIcon({
+const PIN_ICONS: Record<SpotCategory, L.DivIcon> = {
+  coffee: L.divIcon({
     className: "lisbon-pin-wrap",
-    html: `<div class="lisbon-pin"><span>${CATEGORY_GLYPH[category]}</span></div>`,
+    html: `<div class="lisbon-pin"><span>${CATEGORY_GLYPH.coffee}</span></div>`,
     iconSize: [PIN_SIZE, PIN_SIZE],
     iconAnchor: [PIN_ANCHOR, PIN_ANCHOR],
     popupAnchor: [0, POPUP_OFFSET],
-  });
-}
+  }),
+  work: L.divIcon({
+    className: "lisbon-pin-wrap",
+    html: `<div class="lisbon-pin"><span>${CATEGORY_GLYPH.work}</span></div>`,
+    iconSize: [PIN_SIZE, PIN_SIZE],
+    iconAnchor: [PIN_ANCHOR, PIN_ANCHOR],
+    popupAnchor: [0, POPUP_OFFSET],
+  }),
+};
 
 /**
  * The interactive Leaflet map itself. Rendered client-side only (loaded via a
@@ -114,12 +122,11 @@ export default function LisbonMapCanvas() {
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        key={mode}
         url={TILE_URL[mode]}
       />
       {spots.map((spot) => (
         <Marker
-          icon={createPin(spot.category)}
+          icon={PIN_ICONS[spot.category]}
           key={spot.name}
           position={[spot.lat, spot.lng]}
         >

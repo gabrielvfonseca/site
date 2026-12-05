@@ -64,6 +64,7 @@ export function AccordionItem({
   return (
     <div>
       <button
+        aria-controls={panelId}
         aria-expanded={open}
         className="hover:bg-muted/50 focus-visible:ring-ring flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset"
         onClick={() => setOpen((prev) => !prev)}

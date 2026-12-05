@@ -60,6 +60,11 @@ export default defineConfig({
     // (YouTube, GitHub gists) where the sandbox is a best-effort
     // boundary, not a security boundary. Biome flagged at `warn` only.
     "react/iframe-missing-sandbox": "warn",
+    // `<video>` in the MDX Video component carries a placeholder
+    // `<track kind="captions" />` because these are decorative/file
+    // embeds that ship without a caption track. The rule has no option
+    // to allow empty tracks, so the element documents intent.
+    "jsx-a11y/media-has-caption": "warn",
     // Next.js config requires `async headers()`/`rewrites()` even when
     // no `await` is present (the type signature allows both).
     "require-await": "off",

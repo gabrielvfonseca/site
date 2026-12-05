@@ -1,7 +1,5 @@
 import Link from "next/link";
 
-import { cn } from "@/lib/utils";
-
 import type { SpotifyPayload } from "./types";
 
 /** Number of animated equalizer bars. */
@@ -70,7 +68,7 @@ export function NowPlaying({ track }: NowPlayingProps) {
           {track.isPlaying ? "Now playing" : "Last played"}
         </span>
         <span className="text-foreground truncate text-sm">{track.name}</span>
-        <span className={cn("text-muted-foreground truncate text-sm")}>
+        <span className="text-muted-foreground truncate text-sm">
           {track.artist}
         </span>
       </span>

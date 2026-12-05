@@ -71,7 +71,10 @@
   --opacity-disabled: 0.3;
   --opacity-muted: 0.5;
   --opacity-subtle: 0.6;
+  --opacity-secondary: 0.65;
+  --opacity-description: 0.7;
   --opacity-hover: 0.75;
+  --opacity-emphasis: 0.85;
   --opacity-active: 0.9;
   --opacity-focus: 0.5;
 
@@ -301,7 +304,7 @@
   --tw-prose-body: var(--color-foreground);
   --tw-prose-headings: var(--color-foreground);
   --tw-prose-lead: var(--color-muted-foreground);
-  --tw-prose-links: var(--color-brand);
+  --tw-prose-links: var(--color-primary);
   --tw-prose-bold: var(--color-foreground);
   --tw-prose-counters: var(--color-foreground);
   --tw-prose-bullets: var(--color-muted-foreground);
@@ -317,7 +320,7 @@
   --tw-prose-invert-body: var(--color-foreground);
   --tw-prose-invert-headings: var(--color-foreground);
   --tw-prose-invert-lead: var(--color-muted-foreground);
-  --tw-prose-invert-links: var(--color-brand);
+  --tw-prose-invert-links: var(--color-primary);
   --tw-prose-invert-bold: var(--color-foreground);
   --tw-prose-invert-counters: var(--color-foreground);
   --tw-prose-invert-bullets: var(--color-foreground);
@@ -419,8 +422,20 @@
   opacity: var(--opacity-subtle);
 }
 
+@utility opacity-secondary {
+  opacity: var(--opacity-secondary);
+}
+
+@utility opacity-description {
+  opacity: var(--opacity-description);
+}
+
 @utility opacity-hover {
   opacity: var(--opacity-hover);
+}
+
+@utility opacity-emphasis {
+  opacity: var(--opacity-emphasis);
 }
 
 @utility opacity-active {

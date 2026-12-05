@@ -33,7 +33,7 @@ export function Gist({
 }: GistProps) {
   const query = file ? `?file=${encodeURIComponent(file)}` : "";
   const srcDoc = `<html><head><base target="_parent"></head><body style="margin:0">
-    <script src="https://gist.github.com/${user}/${id}.js${query}"></script>
+    <script src="https://gist.github.com/${encodeURIComponent(user)}/${encodeURIComponent(id)}.js${query}"></script>
   </body></html>`;
 
   return (
