@@ -76,7 +76,7 @@ If you discover a security vulnerability, please report it responsibly:
 ## Additional Resources
 
 - [OWASP Top 10](https://owasp.org/www-project-top-ten/)
-- [Node.js Security Best Practices](https://nodejs.org/en/docs/guides/security/)
+- [Node.js Security Best Practices](https://nodejs.org/en/learn/getting-started/security-best-practices/)
 - [GitHub Security Best Practices](https://docs.github.com/en/code-security)
 
 ## Contact
